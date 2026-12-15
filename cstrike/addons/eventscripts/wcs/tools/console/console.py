@@ -170,7 +170,10 @@ def colorRegister(args):
  
 		if len(args) == 6 and str(args[5]).isdigit() and int(args[5]):
 			if player.getWeaponList():
-				player.weaponcolor = (red, green, blue, alpha)
+				try:
+					player.weaponcolor = (red, green, blue, alpha)
+				except AttributeError:
+					pass  # weapons but none in hand (just spawned, switching): nothing to color
  
 	else:
 		logging.log('console: Error: Syntax: wcs_color <userid> <red> <green> <blue> <alpha> <[weapon]>')

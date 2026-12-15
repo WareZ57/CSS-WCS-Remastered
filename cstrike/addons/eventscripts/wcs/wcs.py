@@ -1442,9 +1442,10 @@ def checkEvent1(userid, event):
 						es.ServerVar('wcs_dice').set(random.randint(0, 100))
 						skill = 'skill'+str(int(index)+1)
 						cooldown = wcsgroup.getUser(userid, event+'_cooldown')
-						if cooldown is None:
+						try:
+							cooldown = int(cooldown)
+						except (TypeError, ValueError):
 							cooldown = 0
-						cooldown = int(cooldown)
 						wcsgroup.setUser(userid, event+'_pre_cooldown', cooldown)
 						timed = int(float(time.time()))
 						downtime = str(race1[skill]['cooldown']).split('|')
@@ -1555,4 +1556,7 @@ def sendPopup(name, userid, args=''):
 			popuplib.send(userid, name)
 
 def cancel(userid, what):
-	wcsgroup.setUser(userid, what+'_cooldown', wcsgroup.getUser(userid, what+'_pre_cooldown'))
+	# Gives back the cooldown the skill had before it was used. When the skill was not used by this player (the
+	# command came with another player's userid), there is nothing to give back: no cooldown.
+	previous = wcsgroup.getUser(userid, what+'_pre_cooldown')
+	wcsgroup.setUser(userid, what+'_cooldown', previous if previous is not None else 0)
