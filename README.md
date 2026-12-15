@@ -31,10 +31,12 @@ library, which does not send menus to bots: their display was not checked by a h
 ## Requirements
 
 1. A Linux Counter-Strike: Source server with [**CSS EventScripts Remastered**](https://github.com/WareZ57/CSS-EventScripts-Remastered)
-   installed (see its README: Linux, 32-bit `srcds_linux`).
+   installed: 32-bit (`srcds_linux`) or 64-bit (`srcds_linux64`) server.
 2. [Metamod:Source 1.12](https://www.sourcemm.net/downloads.php?branch=stable) and
    [SourceMod 1.12](https://www.sourcemod.net/downloads.php?branch=stable): WCS uses SourceMod plugins for its visual
-   effects and weapon restrictions. Tested with Metamod:Source 1.12.0-git1228 and SourceMod 1.12.0.7255.
+   effects and weapon restrictions, in the build of your server (x86 or x86-64; the `.smx` plugins are the same for
+   both). Tested with Metamod:Source 1.12.0-git1228 and SourceMod 1.12.0.7255 (32-bit), Metamod:Source 1.12.0-git1231
+   and SourceMod 1.12.0.7266 (64-bit).
 
 ## Installation
 
@@ -103,7 +105,7 @@ Details: [docs/TECHNICAL.md](docs/TECHNICAL.md). The changes against the origina
 
 ## Limitations
 
-- Linux only, 32-bit server only: the limits of [CSS EventScripts Remastered](https://github.com/WareZ57/CSS-EventScripts-Remastered#limitations).
+- Linux only: the limits of [CSS EventScripts Remastered](https://github.com/WareZ57/CSS-EventScripts-Remastered#limitations).
 - Menus not checked by a human player during the tests (see [Status](#status)).
 - SPE (Source Python Extensions) does not exist anymore: WCS uses its fallbacks, as it was designed to.
 - The MySQL module was not tested.

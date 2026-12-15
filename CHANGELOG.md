@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0 (2026-12-15)
+
+Runs on the 64-bit server too, with the 64-bit build of
+[CSS EventScripts Remastered](https://github.com/WareZ57/CSS-EventScripts-Remastered) (1.1.0) and Metamod:Source and
+SourceMod in their x86-64 builds. Tested with bots on all 12 races (passive skills, ultimates, abilities, XP, map
+changes).
+
+### Fixed
+
+- `wcs.cancel()` (used by `wcs_cancelulti`): set the cooldown to 0 instead of `None` when the skill had no previous
+  cooldown for this player; `checkEvent1` then failed on `int('None')`. `checkEvent1` also reads an invalid stored
+  cooldown as 0.
+- `wcs_color` with the weapon flag: no exception when the player has weapons but none in hand (just spawned,
+  switching).
+
 ## 1.0.0 — 2026-10-28
 
 First release: Warcraft Source 0.78.5g.4g.3 for [CSS EventScripts Remastered](https://github.com/WareZ57/CSS-EventScripts-Remastered)
